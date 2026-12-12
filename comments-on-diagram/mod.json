@@ -1,0 +1,59 @@
+{
+  "apexMod": 2,
+  "minEngine": "0.1.0",
+  "madeWith": "0.3.0-rc.23",
+  "id": "comments-on-diagram",
+  "title": "See table and column comments written on the ChartDB diagram",
+  "author": "ModJolt",
+  "app": "chartdb/chartdb",
+  "upstream": "https://github.com/chartdb/chartdb.git",
+  "base": {
+    "ref": "v1.21.0",
+    "sha": "ee95448d154cfdcf65264c45745f440c0480ef84"
+  },
+  "requires": [],
+  "checks": [
+    {
+      "name": "comments-shown",
+      "run": "node \"$MODJOLT_CHECKS/comments.mjs\" shown"
+    },
+    {
+      "name": "no-comments-unchanged",
+      "run": "node \"$MODJOLT_CHECKS/comments.mjs\" unchanged"
+    }
+  ],
+  "files": [
+    "src/lib/domain/db-table.ts",
+    "src/pages/editor-page/canvas/table-node/table-node-field.tsx",
+    "src/pages/editor-page/canvas/table-node/table-node.tsx"
+  ],
+  "guards": [
+    "no-comments-unchanged"
+  ],
+  "evidence": {
+    "state": "verified",
+    "proven": [
+      "comments-shown"
+    ],
+    "guards": [
+      "no-comments-unchanged"
+    ],
+    "on": {
+      "version": "v1.21.0",
+      "commit": "ee95448d154cfdcf65264c45745f440c0480ef84",
+      "os": "darwin-arm64",
+      "node": "22.22.1",
+      "date": "2026-12-12"
+    }
+  },
+  "setup": {
+    "install": "npm ci",
+    "test": "node_modules/.bin/vitest run",
+    "hints": [
+      "package.json has a build script (npm run lint && tsc -b && vite build). If the app must be built before it runs: modjolt config build \"npm run build\""
+    ],
+    "build": "node_modules/.bin/vite build --outDir \"$MODJOLT_BUILD/app\" --emptyOutDir",
+    "run": "cd {copy} && node_modules/.bin/vite --host 127.0.0.1 --port 5180 --strictPort"
+  },
+  "hash": "513c7f024f3f202ca6116003ecf6fdafff588ec9d4db360ef9827adf564aa74d"
+}

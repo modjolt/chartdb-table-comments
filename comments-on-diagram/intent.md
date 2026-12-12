@@ -1,0 +1,1 @@
+Show table comments and column comments on the table diagram (chartdb issue #186: 'I would like to see table comments and column comments on the table diagram'): the table comment written under the table name and each column comment written on its column row, readable without hovering and included in image exports; tables without comments look exactly as before.

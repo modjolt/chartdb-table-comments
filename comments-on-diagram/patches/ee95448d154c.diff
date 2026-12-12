@@ -1,0 +1,82 @@
+diff --git a/src/lib/domain/db-table.ts b/src/lib/domain/db-table.ts
+index 7498d1dcb3795dc9894f902b88215fc5a005ae80..cb86d225a3adeb11714ec0902727520cd3b1f610 100644
+--- a/src/lib/domain/db-table.ts
++++ b/src/lib/domain/db-table.ts
+@@ -531,6 +531,7 @@ export const calcTableHeight = (table?: DBTable): number => {
+     const FIELD_HEIGHT = 32; // h-8 per field
+     const TABLE_FOOTER_HEIGHT = 32; // h-8 for show more button
+     const TABLE_HEADER_HEIGHT = 42;
++    const TABLE_COMMENT_HEIGHT = 24; // h-6 for the table comment, when there is one
+     // Calculate how many fields are visible
+     const fieldCount = table.fields.length;
+     let visibleFieldCount = fieldCount;
+@@ -545,7 +546,14 @@ export const calcTableHeight = (table?: DBTable): number => {
+     const showMoreButtonHeight =
+         fieldCount > TABLE_MINIMIZED_FIELDS ? TABLE_FOOTER_HEIGHT : 0;
+ 
+-    return TABLE_HEADER_HEIGHT + fieldsHeight + showMoreButtonHeight;
++    const commentHeight = table.comments?.trim() ? TABLE_COMMENT_HEIGHT : 0;
++
++    return (
++        TABLE_HEADER_HEIGHT +
++        commentHeight +
++        fieldsHeight +
++        showMoreButtonHeight
++    );
+ };
+ 
+ export const getTableDimensions = (
+diff --git a/src/pages/editor-page/canvas/table-node/table-node-field.tsx b/src/pages/editor-page/canvas/table-node/table-node-field.tsx
+index 724d3f9a3d0736f6eb92499280ab30e5e9683883..6979da475213d0eb2cbbe9a33cd43b43f9e51fab 100644
+--- a/src/pages/editor-page/canvas/table-node/table-node-field.tsx
++++ b/src/pages/editor-page/canvas/table-node/table-node-field.tsx
+@@ -14,7 +14,6 @@ import {
+ import { Button } from '@/components/button/button';
+ import {
+     KeyRound,
+-    MessageCircleMore,
+     SquareDot,
+     SquareMinus,
+     SquarePlus,
+@@ -450,12 +449,12 @@ export const TableNodeField: React.FC<TableNodeFieldProps> = React.memo(
+                             field.name
+                         )}
+                     </span>
+-                    {field.comments ? (
++                    {field.comments?.trim() ? (
+                         <Tooltip>
+                             <TooltipTrigger asChild>
+-                                <div className="shrink-0 cursor-pointer text-muted-foreground">
+-                                    <MessageCircleMore size={14} />
+-                                </div>
++                                <span className="min-w-0 flex-1 cursor-default truncate pl-1 text-xs font-normal text-muted-foreground">
++                                    {field.comments}
++                                </span>
+                             </TooltipTrigger>
+                             <TooltipContent className="max-w-xs whitespace-pre-wrap break-words">
+                                 {field.comments}
+diff --git a/src/pages/editor-page/canvas/table-node/table-node.tsx b/src/pages/editor-page/canvas/table-node/table-node.tsx
+index 50bb2eb701a16a3ff7bc463a1479cadd90495fa4..f9edfa5d632313bb3f4df716a1890e17d04944cd 100644
+--- a/src/pages/editor-page/canvas/table-node/table-node.tsx
++++ b/src/pages/editor-page/canvas/table-node/table-node.tsx
+@@ -606,6 +606,20 @@ export const TableNode: React.FC<NodeProps<TableNodeType>> = React.memo(
+                             </Button>
+                         </div>
+                     </div>
++                    {table.comments?.trim() ? (
++                        <Tooltip>
++                            <TooltipTrigger asChild>
++                                <div className="flex h-6 cursor-default items-center border-t bg-slate-200 px-3 text-xs text-muted-foreground dark:bg-slate-900">
++                                    <span className="truncate">
++                                        {table.comments}
++                                    </span>
++                                </div>
++                            </TooltipTrigger>
++                            <TooltipContent className="max-w-xs whitespace-pre-wrap break-words">
++                                {table.comments}
++                            </TooltipContent>
++                        </Tooltip>
++                    ) : null}
+                     <div
+                         className="transition-[max-height] duration-200 ease-in-out"
+                         style={{
