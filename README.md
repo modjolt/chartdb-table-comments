@@ -32,7 +32,7 @@ This link is pinned to one exact version (commit `e7195cd6212fdbc32bc0d78a69a1fa
 
 **What it does and doesn't do:** the table comment on its own line under the table name; each column comment in small grey text on its row, between name and type (any language). Long comments are shortened, and hovering shows them whole. Comments are part of image exports. Tables without comments look exactly as before. One line per comment, always on, verified on v1.21.0 only. It changes your own local copy of ChartDB, not chartdb.io. The upstream path for the table-comment part is [chartdb#1180](https://github.com/chartdb/chartdb/pull/1180); it answers [chartdb#186](https://github.com/chartdb/chartdb/issues/186).
 
-**[What it changes, its checks and evidence →](comments-on-diagram/README.md)** · Problems with this mod: open an issue here (no tokens, private schemas or credentials). ModJolt itself: [its repository](https://github.com/modjolt/modjolt).
+**[What it changes, its checks and evidence →](comments-on-diagram/README.md)** · **Did it work for you? [Tell us](https://github.com/modjolt/modjolt/issues/new?template=it-worked.yml&title=Worked%3A%20modjolt/chartdb-table-comments%20on%20%3Csystem%3E)** (two minutes, optional) · Problems with this mod: open an issue here (no tokens, private schemas or credentials). ModJolt itself: [its repository](https://github.com/modjolt/modjolt).
 
 Made with [ModJolt](https://github.com/modjolt/modjolt): *Don't rebuild it. Make it yours.* Independent mod, not endorsed by the ChartDB project. The code change is a modification of ChartDB and is licensed AGPL-3.0 like ChartDB ([UPSTREAM-LICENSE](comments-on-diagram/UPSTREAM-LICENSE)); this repository's own checks and docs are MIT ([LICENSE](LICENSE)).
 
