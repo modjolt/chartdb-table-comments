@@ -26,3 +26,7 @@ This link is pinned to one exact version (commit `e7195cd6212fdbc32bc0d78a69a1fa
 **[What it changes, its checks and evidence →](comments-on-diagram/README.md)** · Problems with this mod: open an issue here (no tokens, private schemas or credentials). ModJolt itself: [its repository](https://github.com/modjolt/modjolt).
 
 Made with [ModJolt](https://github.com/modjolt/modjolt): *Don't rebuild it. Make it yours.* Independent mod, not endorsed by the ChartDB project. The code change is a modification of ChartDB and is licensed AGPL-3.0 like ChartDB ([UPSTREAM-LICENSE](comments-on-diagram/UPSTREAM-LICENSE)); this repository's own checks and docs are MIT ([LICENSE](LICENSE)).
+
+---
+
+**[More mods in the ModJolt catalog →](https://github.com/modjolt/modjolt#the-catalog)** · **[Make your own →](https://github.com/modjolt/modjolt#make-your-own)**
