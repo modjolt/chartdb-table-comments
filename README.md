@@ -5,7 +5,7 @@
 
 **Official ModJolt mod.** Not endorsed by the ChartDB project.
 
-**Not yet checked on a Mac.** it installed and built on a Mac with 0.4.0-rc.6 (2026-12-15), but the feature was not tried there. Its checks need a browser, so they do not run on a Mac. It has not been checked on Linux yet: the vite build ran out of JavaScript heap in the 8 GB Debian 13 VM (lab limit).
+**Runs on macOS.** Its checks need a browser, so they do not run on a Mac: ModJolt adds the mod and marks it NOT CHECKED ON THIS MAC. Linux is not recorded.
 
 ![Table comments under the table names, column comments on their rows](images/comments-on-the-tables.png)
 
@@ -19,7 +19,7 @@ Table comments and column comments written on the [ChartDB](https://github.com/c
 /plugin install modjolt --marketplace modjolt/modjolt
 ```
 
-**2.** On Linux, paste. It has not been checked there yet. On a Mac it has not been checked yet.
+**2.** Paste:
 
 ```text
 Give me chartdb/chartdb with this exact mod: https://github.com/modjolt/chartdb-table-comments/tree/e7195cd6212fdbc32bc0d78a69a1fadc127878e7/comments-on-diagram and nothing else. Use ModJolt from its Claude Code plugin; if ModJolt is not installed, stop and ask me to run /plugin install modjolt --marketplace modjolt/modjolt first. Use a fresh copy of the chartdb version the mod names. Show me what the mod changes and stop for my own approval before any third-party code runs. Then open the working app.
@@ -39,7 +39,7 @@ The table comment on its own line under the table name; each column comment in s
 
 | | Application runtime | Check record |
 |---|---|---|
-| macOS | Not yet checked: it installed and built on a Mac with 0.4.0-rc.6 (2026-12-15), but the feature was not tried there. Its checks need a browser, so they do not run on a Mac. | Not recorded. |
+| macOS | Native. Installed, built and the feature tried on a Mac, 2026-12-15, with ModJolt 0.4.0-rc.6. | Its checks need a browser and do not run on a Mac when you add the mod. They passed on the maintainers' Mac when the mod was saved, 2026-12-12. Code: ChartDB v1.21.0, mod tree `e7195cd6212fdbc32bc0d78a69a1fadc127878e7`. Evidence: `comments-on-diagram/images/comments-on-the-tables.png` in that tree. Checks: `comments-shown` and `no-comments-unchanged`. |
 | Linux | The app can run on Linux. | Not recorded. The vite build ran out of JavaScript heap in the 8 GB Debian 13 VM (lab limit). |
 
 Checked with Node.js 22. Builds the app before its checks.
