@@ -5,7 +5,7 @@
 
 **Official ModJolt mod.** Not endorsed by the ChartDB project.
 
-**Runs on macOS.** Its checks need a browser, so they do not run on a Mac: ModJolt adds the mod and marks it NOT CHECKED ON THIS MAC. Linux is not recorded.
+**Runs on macOS.** Its checks need a browser, so they do not run on a Mac: ModJolt adds the mod and marks it NOT CHECKED ON THIS MAC. Not tried on Linux yet.
 
 ![Table comments under the table names, column comments on their rows](images/comments-on-the-tables.png)
 
