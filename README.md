@@ -11,6 +11,8 @@
 
 Table comments and column comments written on the [ChartDB](https://github.com/chartdb/chartdb) **v1.21.0** diagram itself, so you can read them without hovering every column.
 
+**Asked for in** [chartdb #186](https://github.com/chartdb/chartdb/issues/186) ([our answer](https://github.com/chartdb/chartdb/issues/186#issuecomment-7650286081)).
+
 ## Install
 
 **1.** Once, in Claude Code:
