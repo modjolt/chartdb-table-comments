@@ -5,8 +5,6 @@
 
 **Official ModJolt mod.** Not endorsed by the ChartDB project.
 
-**Runs on macOS.** Its checks need a browser, so they do not run on a Mac: ModJolt adds the mod and marks it NOT CHECKED ON THIS MAC. Not tried on Linux yet.
-
 ![Table comments under the table names, column comments on their rows](images/comments-on-the-tables.png)
 
 Table comments and column comments written on the [ChartDB](https://github.com/chartdb/chartdb) **v1.21.0** diagram itself, so you can read them without hovering every column.
@@ -14,6 +12,8 @@ Table comments and column comments written on the [ChartDB](https://github.com/c
 **Asked for in** [chartdb #186](https://github.com/chartdb/chartdb/issues/186) ([our answer](https://github.com/chartdb/chartdb/issues/186#issuecomment-7650286081)).
 
 ## Install
+
+**Runs on macOS.** Its checks need a browser, so they do not run on a Mac: ModJolt adds the mod and marks it NOT CHECKED ON THIS MAC. Not tried on Linux yet.
 
 **1.** Once, in Claude Code:
 
